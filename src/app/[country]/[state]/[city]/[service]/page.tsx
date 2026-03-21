@@ -14,17 +14,42 @@ export async function generateMetadata({ params }: { params: Promise<{ country: 
 export default async function CityServicePage({ params }: { params: Promise<{ country: string, state: string, city: string, service: string }> }) {
   const { country, state, city, service } = await params;
   
+  const decodedState = decodeURIComponent(state);
+  const decodedCity = decodeURIComponent(city);
   const formattedService = service.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
 
   const breadcrumbItems = [
     { label: "Städte", href: `/${country}/staaten` },
-    { label: state, href: `/${country}/${state}` },
-    { label: city, href: `/${country}/${state}/${city}` },
+    { label: decodedState, href: `/${country}/${state}` },
+    { label: decodedCity, href: `/${country}/${state}/${city}` },
     { label: formattedService, href: `/${country}/${state}/${city}/${service}` }
   ];
 
+  // Programmatic JSON-LD Schema for the Service Page
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "serviceType": formattedService,
+    "provider": {
+      "@type": "LocalBusiness",
+      "name": `geprüfte Partner für ${formattedService} in ${decodedCity}`,
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": decodedCity,
+        "addressRegion": decodedState,
+        "addressCountry": "DE"
+      }
+    },
+    "areaServed": {
+      "@type": "City",
+      "name": decodedCity
+    },
+    "description": `Vergleichen Sie kostenlos geprüfte Anbieter für ${formattedService} in ${decodedCity}.`
+  };
+
   return (
     <div className="bg-white dark:bg-[#050505]">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       {/* Hero Section */}
       <div className="relative py-16 lg:py-20 overflow-hidden bg-black/5 dark:bg-white/5">
         <div className="absolute inset-0 z-0">

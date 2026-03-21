@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle, MapPin, Building2, Truck, Box, PaintRoller } from "lucide-react";
+import { ArrowRight, CheckCircle, MapPin, Building2, Truck, Box, PaintRoller, Lock, ClipboardCheck, Home } from "lucide-react";
 import type { Metadata } from 'next';
+import { MovingFunnelWizard } from "@/components/home/moving-funnel-wizard";
 
 export async function generateMetadata({ params }: { params: Promise<{ country: string }> }): Promise<Metadata> {
   const { country } = await params;
@@ -20,50 +21,40 @@ export default async function CountryHomePage({ params }: { params: Promise<{ co
 
   return (
     <div className="bg-white dark:bg-[#050505]">
-      {/* 1. Hero Section (Octabau Style) */}
-      <section className="relative h-[80vh] min-h-[600px] flex items-center justify-center overflow-hidden">
-        {/* Abstract Dark/Neon Background instead of plain image for now to fit the brand */}
-        <div className="absolute inset-0 bg-[#0a0a0a] z-0">
-          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[var(--color-neon-blue)] rounded-full mix-blend-screen filter blur-[150px] opacity-20"></div>
-          <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-[var(--color-neon-purple)] rounded-full mix-blend-screen filter blur-[150px] opacity-20"></div>
-          <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070')] bg-cover bg-center opacity-30 mix-blend-overlay"></div>
+      {/* 1. Smart Planner Hero Section */}
+      <section className="relative min-h-[90vh] flex items-center overflow-hidden border-b border-black/5 dark:border-white/5 bg-gray-50 dark:bg-[#0a0a0a]">
+        
+        {/* Advanced Ambient Background */}
+        <div className="absolute inset-0 z-0">
+          <div className="absolute top-0 right-1/4 w-[600px] h-[600px] bg-[var(--color-neon-blue)] rounded-full mix-blend-multiply filter blur-[150px] opacity-20 animate-pulse-slow"></div>
+          <div className="absolute bottom-0 left-1/4 w-[500px] h-[500px] bg-[var(--color-neon-purple)] rounded-full mix-blend-screen filter blur-[150px] opacity-10"></div>
+          <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070')] bg-cover bg-center opacity-[0.03] dark:opacity-10 mix-blend-overlay"></div>
         </div>
 
-        <div className="container mx-auto px-4 relative z-10 text-center">
-          <h1 className="text-5xl md:text-7xl font-extrabold text-white mb-6 drop-shadow-2xl">
-            Wir gestalten die Zukunft <br />Ihrer Umzüge.
-          </h1>
-          <p className="text-xl md:text-2xl text-gray-300 mb-10 max-w-3xl mx-auto drop-shadow-md">
-            Ein ganzheitlicher Ansatz für maximale Effizienz und Qualität bei Ihrem Wohnortwechsel in {country}.
-          </p>
+        <div className="container mx-auto px-4 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center pt-20 pb-20">
           
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
-            <Link href={`/${country}/leistungen`} className="px-8 py-4 bg-[var(--color-neon-blue)] text-black font-bold rounded-none hover:bg-cyan-300 transition-colors flex items-center justify-center gap-2">
-              Leistungen ansehen <ArrowRight className="w-5 h-5" />
-            </Link>
-            <Link href={`/${country}/staaten`} className="px-8 py-4 bg-transparent border-2 border-white text-white font-bold rounded-none hover:bg-white/10 transition-colors flex items-center justify-center">
-              Regional suchen
-            </Link>
+          {/* Left Text */}
+          <div className="text-center lg:text-left">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--color-neon-blue)]/30 bg-[var(--color-neon-blue)]/10 text-[var(--color-neon-blue)] text-sm font-bold mb-8">
+              <CheckCircle className="w-4 h-4" /> Deutschlands smarter Umzugsplaner
+            </div>
+            <h1 className="text-5xl md:text-7xl font-extrabold text-black dark:text-white mb-6 leading-[1.1] tracking-tight">
+              Kopf frei.<br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--color-neon-blue)] to-[var(--color-neon-cyan)]">Umzug geplant.</span>
+            </h1>
+            <p className="text-xl text-gray-700 dark:text-gray-300 mb-10 max-w-lg mx-auto lg:mx-0 leading-relaxed">
+              Wir berechnen, was Sie brauchen: von der exakten Anzahl der Kartons bis zu geprüften Umzugsfirmen. Vergessen Sie nie wieder ein Detail.
+            </p>
+            
+            <div className="flex flex-wrap justify-center lg:justify-start gap-6 text-gray-600 dark:text-gray-400 font-medium">
+              <span className="flex items-center gap-2"><Lock className="w-5 h-5 text-gray-400" /> 100% Datenschutz</span>
+              <span className="flex items-center gap-2"><MapPin className="w-5 h-5 text-gray-400" /> Bundesweit</span>
+            </div>
           </div>
 
-          {/* Service Icons Row beneath Hero (Octabau style) */}
-          <div className="flex flex-wrap justify-center gap-8 md:gap-16 text-white/80">
-            <div className="flex flex-col items-center gap-2">
-              <Truck className="w-8 h-8 text-[var(--color-neon-blue)]" />
-              <span className="text-sm font-medium uppercase tracking-wider">Transport</span>
-            </div>
-            <div className="flex flex-col items-center gap-2">
-              <Building2 className="w-8 h-8 text-[var(--color-neon-cyan)]" />
-              <span className="text-sm font-medium uppercase tracking-wider">Firmenumzug</span>
-            </div>
-            <div className="flex flex-col items-center gap-2">
-              <Box className="w-8 h-8 text-[var(--color-neon-purple)]" />
-              <span className="text-sm font-medium uppercase tracking-wider">Lagerung</span>
-            </div>
-            <div className="flex flex-col items-center gap-2">
-              <PaintRoller className="w-8 h-8 text-[var(--color-neon-blue)]" />
-              <span className="text-sm font-medium uppercase tracking-wider">Renovierung</span>
-            </div>
+          {/* Right Wizard Card */}
+          <div className="w-full max-w-xl mx-auto lg:ml-auto">
+            <MovingFunnelWizard />
           </div>
         </div>
       </section>
@@ -76,34 +67,43 @@ export default async function CountryHomePage({ params }: { params: Promise<{ co
             <p className="text-gray-600 dark:text-gray-400">Ein ganzheitlicher Ansatz für maximale Effizienz und Qualität.</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-            <div className="bg-white dark:bg-[#111] p-10 border border-gray-100 dark:border-white/5 hover:shadow-xl transition-shadow group">
-              <h3 className="text-xl font-bold mb-4 text-black dark:text-white">Planung & Organisation</h3>
-              <p className="text-gray-600 dark:text-gray-400 mb-8 line-clamp-3">
-                Koordination, Beratung und Organisation für einen reibungslosen Start. Wir vermitteln die passenden Checklisten und Experten.
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            <div className="glass-panel p-10 border border-white/10 dark:border-white/5 bg-white/80 dark:bg-[#111] hover:scale-[1.03] hover:shadow-[0_0_30px_rgba(0,229,255,0.15)] hover:border-[var(--color-neon-blue)]/50 transition-all duration-300 group">
+              <div className="w-14 h-14 rounded-2xl bg-[var(--color-neon-blue)]/10 flex items-center justify-center mb-6 group-hover:bg-[var(--color-neon-blue)]/20 transition-colors">
+                <ClipboardCheck className="w-8 h-8 text-[var(--color-neon-blue)]" />
+              </div>
+              <h3 className="text-xl font-bold mb-4 text-black dark:text-white">1. Planung & Organisation</h3>
+              <p className="text-gray-600 dark:text-gray-400 mb-8 leading-relaxed">
+                Interaktive Checklisten, Terminkoordination und professionelle Beratung für einen reibungslosen Start. Wir denken an alles, was Sie vergessen könnten.
               </p>
               <Link href={`/${country}/umzugsratgeber`} className="text-sm font-bold text-black dark:text-white flex items-center gap-2 group-hover:text-[var(--color-neon-blue)] transition-colors">
-                Mehr erfahren <ArrowRight className="w-4 h-4" />
+                Smart planen <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
             
-            <div className="bg-white dark:bg-[#111] p-10 border border-gray-100 dark:border-white/5 hover:shadow-xl transition-shadow group">
-              <h3 className="text-xl font-bold mb-4 text-black dark:text-white">Logistik & Transport</h3>
-              <p className="text-gray-600 dark:text-gray-400 mb-8 line-clamp-3">
-                Effiziente Möbellogistik und Materialtransport für termingerechte Abläufe durch geprüfte Umzugsunternehmen.
+            <div className="glass-panel p-10 border border-white/10 dark:border-white/5 bg-white/80 dark:bg-[#111] hover:scale-[1.03] hover:shadow-[0_0_30px_rgba(188,19,254,0.15)] hover:border-[var(--color-neon-purple)]/50 transition-all duration-300 group">
+              <div className="w-14 h-14 rounded-2xl bg-[var(--color-neon-purple)]/10 flex items-center justify-center mb-6 group-hover:bg-[var(--color-neon-purple)]/20 transition-colors">
+                <Truck className="w-8 h-8 text-[var(--color-neon-purple)]" />
+              </div>
+              <h3 className="text-xl font-bold mb-4 text-black dark:text-white">2. Logistik & Transport</h3>
+              <p className="text-gray-600 dark:text-gray-400 mb-8 leading-relaxed">
+                Geprüfte Umzugsunternehmen und effiziente Logistik. Wir vermitteln nur Profis, die Ihr Hab und Gut wie Ihren eigenen Schatz behandeln.
               </p>
-              <Link href={`/${country}/leistungen`} className="text-sm font-bold text-black dark:text-white flex items-center gap-2 group-hover:text-[var(--color-neon-blue)] transition-colors">
-                Mehr erfahren <ArrowRight className="w-4 h-4" />
+              <Link href={`/${country}/leistungen`} className="text-sm font-bold text-black dark:text-white flex items-center gap-2 group-hover:text-[var(--color-neon-purple)] transition-colors">
+                Unternehmen finden <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
 
-            <div className="bg-white dark:bg-[#111] p-10 border border-gray-100 dark:border-white/5 hover:shadow-xl transition-shadow group">
-              <h3 className="text-xl font-bold mb-4 text-black dark:text-white">Ausbau & Gestaltung</h3>
-              <p className="text-gray-600 dark:text-gray-400 mb-8 line-clamp-3">
-                Innenausbau, Trockenbau, Malerarbeiten und Renovierungen auf höchstem Niveau für Ihr neues Zuhause.
+            <div className="glass-panel p-10 border border-white/10 dark:border-white/5 bg-white/80 dark:bg-[#111] hover:scale-[1.03] hover:shadow-[0_0_30px_rgba(0,229,255,0.15)] hover:border-[var(--color-neon-cyan)]/50 transition-all duration-300 group">
+              <div className="w-14 h-14 rounded-2xl bg-[var(--color-neon-cyan)]/10 flex items-center justify-center mb-6 group-hover:bg-[var(--color-neon-cyan)]/20 transition-colors">
+                <Home className="w-8 h-8 text-[var(--color-neon-cyan)]" />
+              </div>
+              <h3 className="text-xl font-bold mb-4 text-black dark:text-white">3. Ankommen & Gestalten</h3>
+              <p className="text-gray-600 dark:text-gray-400 mb-8 leading-relaxed">
+                Endreinigung, Renovierung und Ummeldung. Wir begleiten Sie, bis das letzte Bild hängt und Sie sich im neuen Zuhause wirklich wohlfühlen.
               </p>
-              <Link href={`/${country}/leistungen`} className="text-sm font-bold text-black dark:text-white flex items-center gap-2 group-hover:text-[var(--color-neon-blue)] transition-colors">
-                Mehr erfahren <ArrowRight className="w-4 h-4" />
+              <Link href={`/${country}/leistungen`} className="text-sm font-bold text-black dark:text-white flex items-center gap-2 group-hover:text-[var(--color-neon-cyan)] transition-colors">
+                Zuhause verschönern <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>
@@ -147,7 +147,7 @@ export default async function CountryHomePage({ params }: { params: Promise<{ co
             
             <div className="relative h-[600px]">
               {/* Grayscale engineering/planning style image */}
-              <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=2070')] bg-cover bg-center grayscale rounded-none shadow-2xl"></div>
+              <div className="absolute inset-0 bg-[url('/images/branded-hero.png')] bg-cover bg-center rounded-none shadow-2xl"></div>
               {/* Subtle neon accent border */}
               <div className="absolute -inset-4 border border-[var(--color-neon-blue)]/30 -z-10 hidden lg:block"></div>
             </div>

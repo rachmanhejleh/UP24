@@ -1,91 +1,106 @@
-// This file acts as our source of truth for the German states and major cities
-// In a real production app with thousands of cities, this would come from an API/Database
+export interface City {
+  name: string;
+  slug: string;
+  state: string;
+  zipCodes: string[];
+  neighborhoods: string[];
+  buergeramtUrl: string;
+  averageMovingCost: number;
+  localChallenge: string;
+}
 
-export type CityData = {
+export type StateData = {
   name: string;
   count: number;
-  cities: string[];
+  cities: City[];
 };
 
-export const germanStatesWithCities: CityData[] = [
+export const germanStatesWithCities: StateData[] = [
   { 
     name: 'Baden-Württemberg', 
     count: 140, 
-    cities: ["Stuttgart", "Karlsruhe", "Mannheim", "Freiburg im Breisgau", "Heidelberg", "Ulm", "Heilbronn", "Pforzheim", "Reutlingen", "Ludwigsburg", "Tübingen"] 
+    cities: [
+      { name: "Stuttgart", slug: "Stuttgart", state: "Baden-Württemberg", zipCodes: ["70173", "70569"], neighborhoods: ["Mitte", "Bad Cannstatt"], buergeramtUrl: "https://www.stuttgart.de/buergeramt", averageMovingCost: 850, localChallenge: "die Kessellage und viele steile Straßen" },
+      { name: "Karlsruhe", slug: "Karlsruhe", state: "Baden-Württemberg", zipCodes: ["76131"], neighborhoods: ["Südstadt", "Durlach"], buergeramtUrl: "https://www.karlsruhe.de", averageMovingCost: 750, localChallenge: "die dichte fächerförmige Innenstadt" },
+    ] 
   },
   { 
     name: 'Bayern', 
     count: 85, 
-    cities: ["München", "Nürnberg", "Augsburg", "Regensburg", "Ingolstadt", "Würzburg", "Fürth", "Erlangen", "Bamberg", "Bayreuth", "Aschaffenburg"] 
+    cities: [
+      { 
+        name: "München", 
+        slug: "München", 
+        state: "Bayern",
+        zipCodes: ["80331", "80802", "81379", "81541", "81675"], 
+        neighborhoods: ["Schwabing", "Bogenhausen", "Haidhausen", "Glockenbachviertel", "Maxvorstadt"], 
+        buergeramtUrl: "https://stadt.muenchen.de/buergerservice", 
+        averageMovingCost: 1150, 
+        localChallenge: "den enormen Parkdruck, fehlende Halteverbotszonen und teils sehr enge Altbautreppenhäuser" 
+      },
+      { name: "Nürnberg", slug: "Nürnberg", state: "Bayern", zipCodes: ["90402"], neighborhoods: ["Altstadt", "Gostenhof"], buergeramtUrl: "https://www.nuernberg.de", averageMovingCost: 800, localChallenge: "die verwinkelten Gassen in der Burganlage" },
+    ] 
   },
   { 
     name: 'Berlin', 
     count: 1, 
-    cities: ["Berlin"] 
-  },
-  { 
-    name: 'Brandenburg', 
-    count: 45, 
-    cities: ["Potsdam", "Cottbus", "Brandenburg an der Havel", "Frankfurt (Oder)", "Oranienburg", "Falkensee", "Bernau bei Berlin", "Eberswalde"] 
-  },
-  { 
-    name: 'Bremen', 
-    count: 2, 
-    cities: ["Bremen", "Bremerhaven"] 
-  },
-  { 
-    name: 'Hamburg', 
-    count: 1, 
-    cities: ["Hamburg"] 
-  },
-  { 
-    name: 'Hessen', 
-    count: 75, 
-    cities: ["Frankfurt am Main", "Wiesbaden", "Kassel", "Darmstadt", "Offenbach am Main", "Hanau", "Gießen", "Marburg", "Fulda", "Rüsselsheim am Main"] 
-  },
-  { 
-    name: 'Mecklenburg-Vorpommern', 
-    count: 30, 
-    cities: ["Rostock", "Schwerin", "Neubrandenburg", "Stralsund", "Greifswald", "Wismar", "Güstrow"] 
-  },
-  { 
-    name: 'Niedersachsen', 
-    count: 95, 
-    cities: ["Hannover", "Braunschweig", "Oldenburg", "Osnabrück", "Wolfsburg", "Göttingen", "Hildesheim", "Salzgitter", "Delmenhorst", "Lüneburg"] 
+    cities: [
+      { 
+        name: "Berlin", 
+        slug: "Berlin", 
+        state: "Berlin",
+        zipCodes: ["10115", "10437", "10999", "12045", "14195"], 
+        neighborhoods: ["Mitte", "Prenzlauer Berg", "Kreuzberg", "Neukölln", "Charlottenburg"], 
+        buergeramtUrl: "https://service.berlin.de/dienstleistungen", 
+        averageMovingCost: 950, 
+        localChallenge: "fünfstöckige Altbauten ohne Aufzug in den Szenevierteln und der dichte Berufsverkehr" 
+      }
+    ] 
   },
   { 
     name: 'Nordrhein-Westfalen', 
     count: 120, 
-    cities: ["Köln", "Düsseldorf", "Dortmund", "Essen", "Duisburg", "Bochum", "Wuppertal", "Bielefeld", "Bonn", "Münster", "Gelsenkirchen", "Mönchengladbach", "Aachen", "Braunschweig", "Krefeld", "Oberhausen"] 
-  },
-  { 
-    name: 'Rheinland-Pfalz', 
-    count: 65, 
-    cities: ["Mainz", "Ludwigshafen am Rhein", "Koblenz", "Trier", "Kaiserslautern", "Worms", "Neu-Wied", "Neustadt an der Weinstraße", "Speyer"] 
-  },
-  { 
-    name: 'Saarland', 
-    count: 15, 
-    cities: ["Saarbrücken", "Neunkirchen", "Homburg", "Völklingen", "Sankt Ingbert", "Saarlouis", "Merzig"] 
-  },
-  { 
-    name: 'Sachsen', 
-    count: 50, 
-    cities: ["Leipzig", "Dresden", "Chemnitz", "Zwickau", "Plauen", "Görlitz", "Freiberg", "Bautzen", "Freital", "Pirna"] 
-  },
-  { 
-    name: 'Sachsen-Anhalt', 
-    count: 40, 
-    cities: ["Halle (Saale)", "Magdeburg", "Dessau-Roßlau", "Wittenberg", "Weißenfels", "Halberstadt", "Stendal", "Bitterfeld-Wolfen"] 
-  },
-  { 
-    name: 'Schleswig-Holstein', 
-    count: 55, 
-    cities: ["Kiel", "Lübeck", "Flensburg", "Neumünster", "Norderstedt", "Elmshorn", "Pinneberg", "Wedel", "Ahrensburg", "Itzehoe"] 
-  },
-  { 
-    name: 'Thüringen', 
-    count: 35, 
-    cities: ["Erfurt", "Jena", "Gera", "Weimar", "Gotha", "Eisenach", "Nordhausen", "Ilmenau", "Suhl", "Mühlhausen/Thüringen"] 
-  },
+    cities: [
+      { 
+        name: "Bochum", 
+        slug: "Bochum", 
+        state: "Nordrhein-Westfalen",
+        zipCodes: ["44787", "44789", "44801", "44866", "44892"], 
+        neighborhoods: ["Innenstadt", "Ehrenfeld", "Wattenscheid", "Querenburg", "Langendreer"], 
+        buergeramtUrl: "https://www.bochum.de/Buergerbuero", 
+        averageMovingCost: 700, 
+        localChallenge: "stark befahrene Zonen rund um die Universität und dichte Wohnsiedlungen im Ruhrgebiet" 
+      },
+      { 
+        name: "Essen", 
+        slug: "Essen", 
+        state: "Nordrhein-Westfalen",
+        zipCodes: ["45127", "45130", "45276", "45326"], 
+        neighborhoods: ["Rüttenscheid", "Holsterhausen", "Bredeney", "Altendorf", "Südviertel"], 
+        buergeramtUrl: "https://www.essen.de/rathaus/aemter/ordnungsamt/buergeraemter.de.html", 
+        averageMovingCost: 780, 
+        localChallenge: "den dichten Berufsverkehr auf der A40 und die schwierige Parkplatzsituation im beliebten Rüttenscheid" 
+      },
+      { 
+        name: "Dortmund", 
+        slug: "Dortmund", 
+        state: "Nordrhein-Westfalen",
+        zipCodes: ["44135", "44137", "44139", "44265", "44309"], 
+        neighborhoods: ["Kreuzviertel", "Hörde", "Kaiserviertel", "Brackel", "Klinikviertel"], 
+        buergeramtUrl: "https://www.dortmund.de/dortmund-erleben/buergerdienste/", 
+        averageMovingCost: 740, 
+        localChallenge: "oft fehlende Parkmöglichkeiten für LKWs im Kreuzviertel sowie Einschränkungen durch den Stadionverkehr" 
+      }
+    ] 
+  }
 ];
+
+export function getCitiesByState(stateName: string): City[] {
+  const state = germanStatesWithCities.find(s => s.name === stateName);
+  return state?.cities || [];
+}
+
+export function getCityMetadata(stateName: string, cityName: string): City | null {
+  const cities = getCitiesByState(stateName);
+  return cities.find(c => c.name.toLowerCase() === cityName.toLowerCase()) || null;
+}
