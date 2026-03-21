@@ -12,7 +12,7 @@ export function CitySearch({ country }: { country: string }) {
   // Flatten the hierarchy to get all cities with their state names
   const allCities = germanStatesWithCities.flatMap(state => 
     state.cities.map(city => ({
-      cityName: city,
+      cityName: city.name, // Use city.name instead of city
       stateName: state.name
     }))
   );
